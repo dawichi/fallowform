@@ -1,0 +1,339 @@
+contract_version: 0.2.0
+standards_version: 0.6.0
+
+standards_source:
+  repository: https://github.com/kois-studio/engineering-standards
+  revision: dbdee29a41ef8359863f9f6e5ca198cac91faa8b
+
+project:
+  name: Fallowform
+  lifecycle: greenfield
+  maturity: prototype
+
+standards:
+  - documentation
+  - testing
+  - typescript
+  - security
+  - dependencies
+  - ci-cd
+  - web
+
+profiles: []
+
+assessment_scope: >-
+  Rule-by-rule assessment of every rule in the selected standards at the
+  pinned revision, against the working tree on 2026-12-03. The styling
+  standard is not selected: there is no CSS framework, and the UI is a small
+  overlay (docs/AGENTS.md). Data, api, identity and operations do not apply
+  to a static, backend-free game (docs/design/vision.md).
+
+compliance:
+  rules:
+    - id: DOC-001
+      status: compliant
+      evidence: "docs/AGENTS.md (sources of truth, standards, hard rules, commands, doc/ADR update rule); root CLAUDE.md and AGENTS.md point to it."
+      priority: high
+      next_action: "Keep commands and routing current."
+    - id: DOC-002
+      status: compliant
+      evidence: "docs/README.md indexes every maintained page."
+      priority: high
+      next_action: "Add new pages to the index."
+    - id: DOC-003
+      status: compliant
+      evidence: "One page per topic (movement.md, world.md, architecture.md, TESTING.md); docs/design/* is the product source; content/ is the data source."
+      priority: high
+      next_action: "Link instead of copying."
+    - id: DOC-004
+      status: compliant
+      evidence: "scripts/check-docs.ts (bun run check:docs) checks every relative Markdown link; runs in check:all and CI."
+      priority: high
+      next_action: "Keep it in CI."
+    - id: DOC-005
+      status: compliant
+      evidence: "STATUS, architecture, movement, world and art-bible updated in the same change as the code."
+      priority: high
+      next_action: "Update docs with behaviour changes."
+    - id: DOC-006
+      status: compliant
+      evidence: "Status in STATUS.md, unfinished work in docs/work/TODO.md, durable decisions in docs/decisions/."
+      priority: high
+      next_action: "None."
+    - id: DOC-007
+      status: compliant
+      evidence: "All project facts live in this repository."
+      priority: high
+      next_action: "None."
+    - id: DOC-008
+      status: compliant
+      evidence: "Exceptions listed below."
+      priority: high
+      next_action: "Record new exceptions here."
+    - id: DOC-009
+      status: compliant
+      evidence: "README.md: purpose, setup, commands, structure, docs links."
+      priority: high
+      next_action: "Keep in sync."
+    - id: DOC-010
+      status: compliant
+      evidence: "README for players/contributors; docs/ for maintainers, agents and product design."
+      priority: medium
+      next_action: "None."
+    - id: DOC-011
+      status: compliant
+      evidence: "docs/work/TODO.md with statuses, goals, acceptance, verification and next actions; checkpoints in docs/work/checkpoints/."
+      priority: high
+      next_action: "Keep the queue current each session."
+    - id: TEST-001
+      status: compliant
+      evidence: "Unit, simulation, content-validation and browser layers (docs/TESTING.md)."
+      priority: high
+      next_action: "Add persistence and material layers as systems land."
+    - id: TEST-002
+      status: compliant
+      evidence: "Regression tests added for the negative-cell sentinel collision bug (movement suite), saddle contours and the world-graph negative case."
+      priority: high
+      next_action: "Add a regression test with every fix."
+    - id: TEST-003
+      status: compliant
+      evidence: "Seeded deterministic simulation; browser tests poll state instead of sleeping."
+      priority: high
+      next_action: "None."
+    - id: TEST-004
+      status: compliant
+      evidence: "Tests assert gameplay outcomes through the real simulation."
+      priority: high
+      next_action: "None."
+    - id: TEST-005
+      status: partial
+      evidence: "Core movement, seams and attack covered; persistence, audio and materials do not exist yet."
+      priority: high
+      next_action: "Cover each new system as it lands."
+    - id: TEST-006
+      status: partial
+      evidence: "bun run test in .github/workflows/ci.yml; never run on GitHub (no remote)."
+      priority: high
+      next_action: "First CI run (FF-021)."
+    - id: TEST-007
+      status: not_applicable
+      evidence: "No external services (docs/design/vision.md: no backend or network)."
+      priority: low
+      next_action: "None."
+    - id: TEST-008
+      status: compliant
+      evidence: "Biome lint, strict typecheck, boundaries check and tests in CI."
+      priority: high
+      next_action: "None."
+    - id: TS-001
+      status: compliant
+      evidence: "tsconfig.json strict."
+      priority: high
+      next_action: "None."
+    - id: TS-002
+      status: compliant
+      evidence: "Biome noExplicitAny is an error."
+      priority: high
+      next_action: "None."
+    - id: TS-003
+      status: compliant
+      evidence: "Exported interfaces for simulation, content schemas, runtime UI snapshot and debug API."
+      priority: medium
+      next_action: "None."
+    - id: TS-004
+      status: compliant
+      evidence: "Discriminated unions for markers, events and phases."
+      priority: medium
+      next_action: "None."
+    - id: TS-005
+      status: compliant
+      evidence: "Zod validation of all content at load; settings parsed from localStorage with safeParse."
+      priority: high
+      next_action: "Validate saves and imports (FF-002)."
+    - id: TS-006
+      status: compliant
+      evidence: "Zod 4."
+      priority: high
+      next_action: "None."
+    - id: TS-007
+      status: compliant
+      evidence: "tsconfig*.json, biome.json, vite.config.ts and playwright.config.ts committed."
+      priority: high
+      next_action: "None."
+    - id: TS-008
+      status: compliant
+      evidence: "Biome is the only formatter and linter (ADR-0001)."
+      priority: medium
+      next_action: "None."
+    - id: TS-009
+      status: compliant
+      evidence: "noUncheckedIndexedAccess enabled."
+      priority: medium
+      next_action: "None."
+    - id: TS-010
+      status: compliant
+      evidence: "noImplicitOverride, noImplicitReturns, noUnused*, noFallthroughCasesInSwitch, noPropertyAccessFromIndexSignature."
+      priority: medium
+      next_action: "None."
+    - id: TS-011
+      status: compliant
+      evidence: "exactOptionalPropertyTypes enabled."
+      priority: medium
+      next_action: "None."
+    - id: SEC-001
+      status: compliant
+      evidence: "Static client-only game; untrusted inputs are save imports and localStorage (docs/design/persistence.md)."
+      priority: high
+      next_action: "Document the import threat model with FF-002."
+    - id: SEC-002
+      status: compliant
+      evidence: "No secrets; .env* ignored."
+      priority: high
+      next_action: "None."
+    - id: SEC-003
+      status: not_applicable
+      evidence: "No accounts or authentication (docs/design/vision.md)."
+      priority: low
+      next_action: "None."
+    - id: SEC-004
+      status: partial
+      evidence: "Settings validated; save import not built yet."
+      priority: high
+      next_action: "Size-limit and schema-validate imports (FF-002)."
+    - id: SEC-005
+      status: compliant
+      evidence: "No personal data collected; no telemetry."
+      priority: high
+      next_action: "None."
+    - id: SEC-006
+      status: compliant
+      evidence: "Errors shown to the player are generic; no server."
+      priority: medium
+      next_action: "None."
+    - id: SEC-007
+      status: compliant
+      evidence: "CI workflow uses contents: read."
+      priority: medium
+      next_action: "None."
+    - id: SEC-008
+      status: partial
+      evidence: "No security-relevant behaviour yet beyond settings parsing."
+      priority: medium
+      next_action: "Corrupted and oversized save tests (FF-002)."
+    - id: SEC-009
+      status: partial
+      evidence: "No automated dependency audit."
+      priority: medium
+      next_action: "Add a dependency audit step when a remote exists."
+    - id: SEC-010
+      status: not_applicable
+      evidence: "No cryptography."
+      priority: low
+      next_action: "None."
+    - id: DEP-001
+      status: compliant
+      evidence: "package.json exact versions; bun.lock committed."
+      priority: high
+      next_action: "None."
+    - id: DEP-002
+      status: compliant
+      evidence: "CI and Vercel use bun install --frozen-lockfile."
+      priority: high
+      next_action: "None."
+    - id: DEP-003
+      status: compliant
+      evidence: "packageManager bun@1.4.4; CI uses bun-version-file."
+      priority: high
+      next_action: "None."
+    - id: DEP-004
+      status: compliant
+      evidence: "Bun blocks lifecycle scripts by default; bun pm untrusted reports none required."
+      priority: high
+      next_action: "Re-check when adding dependencies."
+    - id: DEP-005
+      status: compliant
+      evidence: "Runtime deps limited to pixi.js, react, react-dom and zod, each with a documented need (docs/architecture.md)."
+      priority: medium
+      next_action: "Justify new deps in an ADR."
+    - id: DEP-006
+      status: partial
+      evidence: "No automated advisory scan."
+      priority: high
+      next_action: "Same as SEC-009."
+    - id: DEP-007
+      status: compliant
+      evidence: "Bun (ADR-0001)."
+      priority: medium
+      next_action: "None."
+    - id: DEP-008
+      status: compliant
+      evidence: "No third-party agent tooling in the repo."
+      priority: medium
+      next_action: "None."
+    - id: CI-001
+      status: partial
+      evidence: "Workflow written; not executed (no remote)."
+      priority: high
+      next_action: "FF-021."
+    - id: CI-002
+      status: compliant
+      evidence: "Lint, typecheck, boundaries, tests, validators, build, then browser tests."
+      priority: high
+      next_action: "None."
+    - id: CI-003
+      status: compliant
+      evidence: "Pinned Bun, frozen lockfile, ubuntu-24.04."
+      priority: high
+      next_action: "None."
+    - id: CI-004
+      status: deferred
+      evidence: "Branch protection needs a GitHub remote; maintainer approval required."
+      priority: medium
+      next_action: "Configure when the remote exists."
+    - id: CI-005
+      status: compliant
+      evidence: "No secrets, pull_request without write permissions."
+      priority: high
+      next_action: "None."
+    - id: CI-006
+      status: compliant
+      evidence: "Concurrency cancel, timeouts, browser job only after validate."
+      priority: medium
+      next_action: "None."
+    - id: CI-007
+      status: compliant
+      evidence: "GitHub reporter plus failure artifacts."
+      priority: medium
+      next_action: "None."
+    - id: WEB-001
+      status: deferred
+      evidence: "No rendered-page audit yet."
+      priority: medium
+      next_action: "FF-016."
+    - id: WEB-002
+      status: deferred
+      evidence: "Cadence to be set with the first public preview."
+      priority: low
+      next_action: "FF-016."
+    - id: WEB-003
+      status: partial
+      evidence: "The only route is the game at /; covered by smoke tests and screenshots."
+      priority: medium
+      next_action: "Audit / when previews exist."
+    - id: WEB-004
+      status: deferred
+      evidence: "No audit results yet."
+      priority: low
+      next_action: "FF-016."
+
+exceptions:
+  - rule: Original stack wording (pnpm, ESLint/Prettier)
+    summary: Bun and Biome were chosen instead (ADR-0001, accepted on 2026-12-03).
+
+deferred_work:
+  - id: FF-021
+    rules: [CI-001, TEST-006]
+    reason: No GitHub remote yet; pushing needs maintainer approval.
+  - id: FF-016
+    rules: [WEB-001, WEB-002, WEB-004]
+    reason: Audit after the first public preview.

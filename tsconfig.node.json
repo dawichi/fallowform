@@ -1,0 +1,8 @@
+{
+	"extends": "./tsconfig.json",
+	"compilerOptions": {
+		"lib": ["ES2023", "DOM"],
+		"types": ["bun", "vite/client"]
+	},
+	"include": ["src", "content", "tests", "scripts", "vite.config.ts", "playwright.config.ts"]
+}

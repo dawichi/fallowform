@@ -1,0 +1,26 @@
+{
+	"$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+	"vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+	"files": {
+		"includes": ["**", "!!**/dist", "!!**/test-results", "!!**/playwright-report", "!!SPEC.md"]
+	},
+	"formatter": { "enabled": true, "indentStyle": "tab", "lineWidth": 120 },
+	"linter": {
+		"enabled": true,
+		"rules": {
+			"preset": "recommended",
+			"complexity": { "useLiteralKeys": "off" },
+			"style": { "noParameterAssign": "off" },
+			"suspicious": { "noExplicitAny": "error" }
+		}
+	},
+	"javascript": { "formatter": { "quoteStyle": "single", "trailingCommas": "none" } },
+	"json": { "formatter": { "trailingCommas": "none" } },
+	"assist": { "enabled": true, "actions": { "source": { "organizeImports": "on" } } },
+	"overrides": [
+		{
+			"includes": ["tests/**", "scripts/**"],
+			"linter": { "rules": { "style": { "noNonNullAssertion": "off" } } }
+		}
+	]
+}

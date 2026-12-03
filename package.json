@@ -1,0 +1,47 @@
+{
+	"name": "fallowform",
+	"version": "0.1.0",
+	"description": "A browser-native systemic metroidvania about a small ceramic construct reshaping a world of matter.",
+	"license": "MIT",
+	"private": true,
+	"type": "module",
+	"packageManager": "bun@1.4.4",
+	"engines": {
+		"bun": ">=1.4.4"
+	},
+	"scripts": {
+		"dev": "vite",
+		"build": "tsc -p tsconfig.json --noEmit && vite build",
+		"preview": "vite preview",
+		"typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.node.json --noEmit",
+		"lint": "biome check --error-on-warnings .",
+		"format": "biome check --write .",
+		"format:check": "biome format .",
+		"test": "vitest run",
+		"test:watch": "vitest",
+		"test:e2e": "playwright test",
+		"validate:content": "bun run scripts/validate-content.ts",
+		"validate:assets": "bun run scripts/validate-assets.ts",
+		"check:boundaries": "bun run scripts/check-boundaries.ts",
+		"check:docs": "bun run scripts/check-docs.ts",
+		"benchmark": "bun run scripts/benchmark.ts",
+		"check:all": "bun run lint && bun run typecheck && bun run check:boundaries && bun run check:docs && bun run test && bun run validate:content && bun run validate:assets && bun run build"
+	},
+	"dependencies": {
+		"pixi.js": "8.23.0",
+		"react": "19.3.1",
+		"react-dom": "19.3.1",
+		"zod": "4.6.7"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.6.10",
+		"@playwright/test": "1.65.2",
+		"@types/bun": "1.4.4",
+		"@types/react": "19.3.3",
+		"@types/react-dom": "19.3.0",
+		"@vitejs/plugin-react": "6.3.1",
+		"typescript": "7.0.2",
+		"vite": "8.4.0",
+		"vitest": "5.1.2"
+	}
+}

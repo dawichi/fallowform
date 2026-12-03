@@ -1,0 +1,18 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+.vite/
+coverage/
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+.vercel/
+/tmp/
+
+# Private master specification (never published)
+SPEC.md
+SPEC.*.md
+.private/
