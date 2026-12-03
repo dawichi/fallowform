@@ -111,8 +111,8 @@ compliance:
       priority: high
       next_action: "Cover each new system as it lands."
     - id: TEST-006
-      status: partial
-      evidence: "bun run test in .github/workflows/ci.yml; never run on GitHub (no remote)."
+      status: compliant
+      evidence: "bun run test runs in .github/workflows/ci.yml; first GitHub run passed (2026-12-03)."
       priority: high
       next_action: "First CI run (FF-021)."
     - id: TEST-007
@@ -271,8 +271,8 @@ compliance:
       priority: medium
       next_action: "None."
     - id: CI-001
-      status: partial
-      evidence: "Workflow written; not executed (no remote)."
+      status: compliant
+      evidence: "CI run 47175922323 on GitHub: validate and browser jobs passed (2026-12-03)."
       priority: high
       next_action: "FF-021."
     - id: CI-002
@@ -331,9 +331,6 @@ exceptions:
     summary: Bun and Biome were chosen instead (ADR-0001, accepted on 2026-12-03).
 
 deferred_work:
-  - id: FF-021
-    rules: [CI-001, TEST-006]
-    reason: No GitHub remote yet; pushing needs maintainer approval.
   - id: FF-016
     rules: [WEB-001, WEB-002, WEB-004]
     reason: Audit after the first public preview.
